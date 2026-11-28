@@ -13,6 +13,8 @@ import notFoundMiddleware from "./middlewares/notFound.middleware.js";
 import ApiResponse from "./utils/ApiResponse.js";
 import asyncHandler from "./utils/asyncHandler.js";
 
+import authRoutes from "./routes/auth.routes.js";
+
 const app = express();
 
 connectDB();
@@ -57,6 +59,8 @@ app.get(
     );
   }),
 );
+
+app.use("/api/auth", authRoutes);
 
 app.use(notFoundMiddleware);
 

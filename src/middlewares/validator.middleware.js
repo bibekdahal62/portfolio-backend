@@ -1,6 +1,6 @@
 import ApiError from "../utils/ApiError.js";
 
-const validator = (schema) => {
+const validate = (schema) => {
   return (req, res, next) => {
     try {
       const validatedData = schema.parse(req.body);
@@ -23,4 +23,4 @@ const validator = (schema) => {
   };
 };
 
-export default validator;
+export default validate;
