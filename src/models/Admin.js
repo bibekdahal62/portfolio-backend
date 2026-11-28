@@ -1,7 +1,8 @@
 import mongoose from "mongoose";
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$/;
+const passwordRegex =
+  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9\s])\S{8,}$/;
 
 const adminSchema = mongoose.Schema(
   {
@@ -31,6 +32,10 @@ const adminSchema = mongoose.Schema(
         message:
           "Password must be at least 8 characters and include uppercase, lowercase, a number, and a symbol",
       },
+    },
+    tokenVersion: {
+      type: Number,
+      default: 0,
     },
   },
   {

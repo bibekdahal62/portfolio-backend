@@ -2,7 +2,11 @@ import mongoose from "mongoose";
 
 const revokedTokenSchema = mongoose.Schema(
   {
-    token: {
+    admin: {
+      type: mongoose.Schema.ObjectId,
+      ref: "Admin",
+    },
+    tokenHash: {
       type: String,
       required: true,
     },
