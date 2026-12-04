@@ -1,29 +1,46 @@
-import * as z from "zod";
+import { z } from "zod";
 
 const loginSchema = z.object({
-  email: z.email("Enter a valid email address").trim(),
-  password: z.string().trim(),
+  body: z.object({
+    email: z.email("Enter a valid email address").trim().toLowerCase(),
+    password: z.string().min(1, "Password is required"),
+  }),
 });
-
 const registerSchema = z.object({
-  name: z.string().trim(),
-  email: z.email("Enter a valid email address").trim(),
-  password: z.string().trim().min(8),
+  body: z.object({
+    name: z.string().trim().min(1, "Name is required"),
+    email: z.email("Enter a valid email address").trim().toLowerCase(),
+    password: z
+      .string()
+      .min(8, "Password must contain at least 8 characters")
+      .max(128, "Password cannot exceed 128 characters"),
+  }),
 });
 
 const changePasswordSchema = z.object({
-  email: z.email().trim(),
-  currentPassword: z.string().trim().min(8),
-  newPassword: z.string().trim().min(8),
+  body: z.object({
+    currentPassword: z.string().min(1, "Current password is required"),
+    newPassword: z
+      .string()
+      .min(8, "New password must contain at least 8 characters")
+      .max(128, "Password cannot exceed 128 characters"),
+  }),
 });
 
 const forgotPasswordSchema = z.object({
-  email: z.email("Enter a valid email address").trim(),
+  body: z.object({
+    email: z.email("Enter a valid email address").trim().toLowerCase(),
+  }),
 });
 
 const resetPasswordSchema = z.object({
-  token: z.string().trim(),
-  password: z.string().trim().min(8),
+  body: z.object({
+    token: z.string().trim().min(1, "Reset token is required"),
+    password: z
+      .string()
+      .min(8, "Password must contain at least 8 characters")
+      .max(128, "Password cannot exceed 128 characters"),
+  }),
 });
 
 export {

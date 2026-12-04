@@ -2,34 +2,49 @@ import express from "express";
 import mongoose from "mongoose";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
+import multer from "multer";
 
 import config from "./config/config.js";
 import connectDB from "./config/database.js";
+import connectCloudinary from "./config/cloudinary.js";
 
 import logger from "./middlewares/logger.middleware.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
 import notFoundMiddleware from "./middlewares/notFound.middleware.js";
+import auth from "./middlewares/auth.middleware.js";
 
 import ApiResponse from "./utils/ApiResponse.js";
 import asyncHandler from "./utils/asyncHandler.js";
 
 import authRoutes from "./routes/auth.routes.js";
-
-import auth from "./middlewares/auth.middleware.js";
-
+import projectRoutes from "./routes/project.routes.js";
 
 // create the express app
 const app = express();
 
+//multer for multipart/form data file upload
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: 5 * 1024 * 1024,
+  },
+});
+
 // connects with mongo db
-connectDB();
+await connectDB();
+
+// connects with cloudinary
+connectCloudinary();
 
 // security headers
 app.use(helmet());
+
 // lets use req.body() to reveive json data from the frontend
 app.use(express.json());
+
 // makes available all the cookies from the frontend in req.cookies
 app.use(cookieParser());
+
 // loggs all the requests in the log gile
 app.use(logger);
 
@@ -75,10 +90,13 @@ app.get(
 // all the authentication routes
 app.use("/api/auth", authRoutes);
 
+// all the project routes
+app.use("/api/project", upload.single("thumbnail"), projectRoutes);
+
 // not found middleware to show for invalid routes
 app.use(notFoundMiddleware);
 
-// global error middleware to handle all the api errors
+// global error handling middleware to handle all the api errors
 app.use(errorMiddleware);
 
 // port in which the server is running..

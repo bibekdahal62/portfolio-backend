@@ -3,9 +3,15 @@ import ApiError from "../utils/ApiError.js";
 const validate = (schema) => {
   return (req, res, next) => {
     try {
-      const validatedData = schema.parse(req.body);
+      const validatedData = schema.parse({
+        body: req.body,
+        params: req.params,
+        query: req.query,
+      });
 
-      req.body = validatedData;
+      if (validatedData.body) req.body = validatedData.body;
+      if (validatedData.params) req.params = validatedData.params;
+      if (validatedData.query) req.validatedQuery = validatedData.query;
 
       next();
     } catch (error) {
