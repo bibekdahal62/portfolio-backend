@@ -6,7 +6,7 @@ import slugUtils from "../utils/slugUtils.js";
 const createProject = async (data, file) => {
   const slug = await slugUtils.generateUniqueSlug(data.title, Project);
 
-  const uploadedFile = await uploadFiles([file]);
+  const uploadedFile = await uploadFiles([file], "projects");
 
   const project = new Project({
     title: data.title,
@@ -14,7 +14,7 @@ const createProject = async (data, file) => {
     description: data.description,
     technologies: data.technologies,
     thumbnail: {
-      url: uploadedFile[0].url,
+      url: uploadedFile[0].secure_url,
       publicId: uploadedFile[0].public_id,
     },
     githubUrl: data.githubUrl,
@@ -62,7 +62,7 @@ const updateProject = async (id, slug, data, file) => {
     const uploadedFile = await uploadFiles([file]);
 
     project.thumbnail = {
-      url: uploadedFile[0].url,
+      url: uploadedFile[0].secure_url,
       publicId: uploadedFile[0].public_id,
     };
   }

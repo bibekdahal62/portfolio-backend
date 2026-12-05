@@ -31,7 +31,7 @@ router.get(
 
 router.get("/:slug", validate(getProjectSchema), projectControllers.getProject);
 
-router.post(
+router.put(
   "/:id/:slug",
   auth,
   normalizeProjectData,

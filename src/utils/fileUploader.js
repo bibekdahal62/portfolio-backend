@@ -1,6 +1,6 @@
 import { v2 as cloudinary } from "cloudinary";
 
-const uploadFiles = async (files) => {
+const uploadFiles = async (files, folder) => {
   const uploadedFiles = [];
   for (const file of files) {
     const result = await new Promise((resolve, reject) => {
@@ -8,8 +8,8 @@ const uploadFiles = async (files) => {
       cloudinary.uploader
         .upload_stream(
           {
-            folder: "personal-portfolio/projects",
-            allowed_formats: ["png", "jpg", "jpeg", "mp4", "webp"],
+            folder: `personal-portfolio/${folder}`,
+            allowed_formats: ["png", "jpg", "jpeg", "mp4", "webp", "pdf"],
           },
           (error, data) => {
             if (error) return reject(error);

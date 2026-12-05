@@ -18,6 +18,9 @@ import asyncHandler from "./utils/asyncHandler.js";
 
 import authRoutes from "./routes/auth.routes.js";
 import projectRoutes from "./routes/project.routes.js";
+import profileRoutes from "./routes/profile.routes.js";
+import educationRoutes from "./routes/education.routes.js";
+import messageRoutes from "./routes/message.routes.js";
 
 // create the express app
 const app = express();
@@ -92,6 +95,22 @@ app.use("/api/auth", authRoutes);
 
 // all the project routes
 app.use("/api/project", upload.single("thumbnail"), projectRoutes);
+
+// all the profile routes (two files: image + resume)
+app.use(
+  "/api/profile",
+  upload.fields([
+    { name: "image", maxCount: 1 },
+    { name: "resume", maxCount: 1 },
+  ]),
+  profileRoutes,
+);
+
+// all the education routes
+app.use("/api/education", educationRoutes);
+
+// all the contact routes
+app.use("/api/contact", messageRoutes);
 
 // not found middleware to show for invalid routes
 app.use(notFoundMiddleware);
