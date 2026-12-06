@@ -18,6 +18,8 @@ import asyncHandler from "./utils/asyncHandler.js";
 
 import authRoutes from "./routes/auth.routes.js";
 import projectRoutes from "./routes/project.routes.js";
+import blogRoutes from "./routes/blog.routes.js";
+import categoryRoutes from "./routes/category.routes.js";
 import profileRoutes from "./routes/profile.routes.js";
 import educationRoutes from "./routes/education.routes.js";
 import messageRoutes from "./routes/message.routes.js";
@@ -95,6 +97,12 @@ app.use("/api/auth", authRoutes);
 
 // all the project routes
 app.use("/api/project", upload.single("thumbnail"), projectRoutes);
+
+// all the blog routes
+app.use("/api/blog", upload.single("coverImage"), blogRoutes);
+
+// all the category routes
+app.use("/api/categories", categoryRoutes);
 
 // all the profile routes (two files: image + resume)
 app.use(
