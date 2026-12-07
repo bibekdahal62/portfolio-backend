@@ -11,6 +11,8 @@ const config = {
     apiKey: process.env.CLOUDINARY_API_KEY || "",
     apiSecret: process.env.CLOUDINARY_API_SECRET || "",
   },
+  resendKey: process.env.RESEND_API_KEY || "",
+  emailDomain: process.env.EMAIL_DOMAIN || "",
 };
 
 export default config;
